@@ -1,4 +1,4 @@
--- Control Diario — Gatito Gris
+-- Control Diario Sheldon
 -- Ejecutar en Supabase → SQL Editor → New query → Run.
 
 create table if not exists public.daily_logs (

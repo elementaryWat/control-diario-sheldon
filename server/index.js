@@ -75,4 +75,4 @@ app.get('/sw.js', (_req, res) => res.set('Cache-Control', 'no-cache').sendFile(p
 app.use(express.static(DIST, { index: false, maxAge: '1h' }))
 app.get(/^(?!\/api\/).*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html')))
 
-app.listen(PORT, () => console.log(`Gatito Gris escuchando en :${PORT} (db: ${db.kind})`))
+app.listen(PORT, () => console.log(`Control Diario Sheldon escuchando en :${PORT} (db: ${db.kind})`))

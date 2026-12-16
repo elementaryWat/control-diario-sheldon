@@ -12,7 +12,7 @@ export function buildReport(day) {
   const az = day.slots['1300']?.azitro
 
   const lines = []
-  lines.push(`🐱 *Parte Gatito Gris*`)
+  lines.push(`🐱 *Parte Sheldon*`)
   lines.push(`📅 ${formatKeyLong(day.date)}`)
   lines.push('')
   lines.push(`📊 *${fmt0(t.pct)}% del total diario* (${fmt1(t.kcal)} / ${fmt0(t.totalKcalTarget)} kcal)`)

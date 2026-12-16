@@ -11,10 +11,10 @@ import Thermal from './components/Thermal'
 import BackupModal from './components/BackupModal'
 
 const STATUS = {
-  live: { dot: 'bg-ios-green', text: 'Sincronizado en vivo', emoji: '🟢' },
+  live: { dot: 'bg-ios-green', text: 'En vivo', long: 'Sincronizado en vivo', emoji: '🟢' },
   connecting: { dot: 'bg-ios-orange animate-pulse', text: 'Conectando…', emoji: '🟡' },
-  offline: { dot: 'bg-ios-red', text: 'Sin conexión · copia local', emoji: '🔴' },
-  local: { dot: 'bg-ios-gray', text: 'Modo local (sin Supabase)', emoji: '⚪' },
+  offline: { dot: 'bg-ios-red', text: 'Sin conexión', emoji: '🔴' },
+  local: { dot: 'bg-ios-gray', text: 'Modo local', emoji: '⚪' },
 }
 
 function useNow() {
@@ -96,24 +96,24 @@ export default function App() {
     <div className="mx-auto min-h-dvh max-w-lg px-3 pt-safe pb-32 text-ios-label">
       {/* Header */}
       <header className="sticky top-0 z-30 -mx-3 bg-ios-bg/85 px-3 pb-2 pt-safe backdrop-blur-xl">
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center justify-between gap-2 pt-1">
           <div>
-            <h1 className="text-[22px] font-bold leading-tight tracking-tight">Control Diario</h1>
-            <div className="text-[13px] font-semibold text-ios-gray">🐱 Gatito Gris</div>
+            <h1 className="text-[18px] min-[390px]:text-[20px] font-bold leading-tight tracking-tight whitespace-nowrap">Control Diario Sheldon</h1>
+            <div className="text-[13px] font-semibold text-ios-gray">🐱 Seguimiento clínico</div>
           </div>
-          <div className="text-right">
-            <div className="flex items-center justify-end gap-1.5 text-[12px] font-medium text-ios-gray">
+          <div className="shrink-0 text-right">
+            <div className="flex items-center justify-end gap-1.5 whitespace-nowrap text-[11px] font-medium text-ios-gray">
               <span className={`inline-block h-2 w-2 rounded-full ${st.dot}`} />
-              {st.text}{saving ? ' · guardando' : ''}
+              {saving ? 'Guardando…' : <><span className="min-[390px]:hidden">{st.text}</span><span className="hidden min-[390px]:inline">{st.long || st.text}</span></>}
             </div>
-            <div className="text-[20px] font-bold tabular-nums">{clock}</div>
+            <div className="text-[17px] min-[390px]:text-[20px] font-bold tabular-nums">{clock}</div>
           </div>
         </div>
 
         {/* Selector de fecha */}
         <div className="mt-2 flex items-center gap-2">
           <button onClick={() => setDate(shiftKey(date, -1))} className="h-10 w-10 rounded-xl bg-white text-lg font-bold active:bg-ios-sep" aria-label="Día anterior">‹</button>
-          <label className="relative flex h-10 flex-1 items-center justify-center rounded-xl bg-white text-[15px] font-semibold">
+          <label className="relative flex h-10 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-white text-[14px] font-semibold">
             {formatKeyLong(date)}{isToday && <span className="ml-1.5 rounded-md bg-ios-blue px-1.5 py-0.5 text-[11px] text-white">Hoy</span>}
             <input type="date" value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} className="absolute inset-0 opacity-0" aria-label="Elegir fecha" />
           </label>

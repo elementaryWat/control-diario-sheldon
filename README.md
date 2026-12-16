@@ -1,6 +1,6 @@
-# Control Diario — Gatito Gris 🐱
+# Control Diario Sheldon 🐱
 
-PWA mobile-first para el seguimiento clínico, nutricional y de medicación del gatito gris,
+PWA mobile-first para el seguimiento clínico, nutricional y de medicación de Sheldon,
 sincronizada en tiempo real entre dos celulares.
 
 Stack: React + Vite + Tailwind CSS v4. Tres modos de datos:
