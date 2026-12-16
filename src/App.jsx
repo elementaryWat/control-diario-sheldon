@@ -9,6 +9,7 @@ import Weight from './components/Weight'
 import Schedule from './components/Schedule'
 import Thermal from './components/Thermal'
 import BackupModal from './components/BackupModal'
+import InstallApp from './components/InstallApp'
 
 const STATUS = {
   live: { dot: 'bg-ios-green', text: 'En vivo', long: 'Sincronizado en vivo', emoji: '🟢' },
@@ -121,6 +122,8 @@ export default function App() {
           {!isToday && <button onClick={() => setDate(today)} className="h-10 rounded-xl bg-ios-blue px-3 text-[14px] font-semibold text-white">Hoy</button>}
         </div>
       </header>
+
+      <InstallApp />
 
       {error && <div className="mt-2 rounded-xl bg-ios-orange/15 px-3 py-2 text-[13px] font-medium text-ios-orange">{error}</div>}
 

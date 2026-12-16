@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { loadAll, saveMany, MODE_LABEL, getDeviceName, setDeviceName } from '../lib/store'
 import { parseBackup } from '../lib/model'
+import InstallApp from './InstallApp'
 
 export default function BackupModal({ onClose, onImported, toast }) {
   const fileRef = useRef(null)
@@ -58,6 +59,7 @@ export default function BackupModal({ onClose, onImported, toast }) {
           <button disabled={busy} onClick={() => fileRef.current?.click()} className="h-13 w-full rounded-xl bg-white text-[16px] font-semibold text-ios-blue active:bg-ios-sep">
             ⬆️ Importar JSON
           </button>
+          <InstallApp variant="button" />
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => doImport(e.target.files?.[0])} />
         </div>
 

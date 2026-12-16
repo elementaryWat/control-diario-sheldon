@@ -1,6 +1,6 @@
 // Service worker mínimo: network-first para navegación y assets, con fallback a caché offline.
-const CACHE = 'gatito-gris-v1'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png']
+const CACHE = 'sheldon-v2'
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))
