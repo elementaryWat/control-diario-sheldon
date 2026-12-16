@@ -75,6 +75,6 @@ Alternativa por CLI: `npx vercel` y luego `npx vercel env add NEXT_PUBLIC_SUPABA
 - **Día nuevo:** hereda del último día registrado el peso (con historial), el agua de dilución y el día de Azitromicina (+1 si el día anterior se dio la dosis).
 - **Sincronización:** cada cambio se aplica al instante y se guarda (debounce 250 ms). Los otros celulares lo reciben en vivo (SSE del servidor en Railway, o Supabase Realtime). Si llega un cambio remoto mientras hay uno local sin enviar, se re-aplica el cambio local encima (no se pisan).
 - **Offline:** siempre hay copia en `localStorage`; al volver la conexión se refresca.
-- **Nutrición:** mezcla de 92 ml/día con W ml de agua (default 20) ⇒ `(92 − W)` g de Recovery puro × 1,25 kcal/g. Con 20 ml: 72 g = 90 kcal = 0,978 kcal/ml. Meta total = 90 + 3 × 7 (Nutri-Vet a las 12:30, 13:30 con la Azitromicina y 00:30) = **111 kcal**.
+- **Nutrición:** mezcla de 92 ml/día con W ml de agua (default 20) ⇒ `(92 − W)` g de Recovery puro × 1,25 kcal/g. Con 20 ml: 72 g = 90 kcal = 0,978 kcal/ml. Meta total = 90 + 2 × 7 (Nutri-Vet cada 12 hs: 13:30 con la Azitromicina y 00:30) = **104 kcal**.
 - **Respaldo (💾):** Exportar/Importar JSON. El import acepta los backups de esta app, volcados de `localStorage` con claves que contengan la fecha, o un día suelto.
 - **📋 Parte WhatsApp:** copia al portapapeles un resumen clínico del día.
