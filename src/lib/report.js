@@ -1,5 +1,5 @@
 import { SCHEDULE, formatKeyLong, hhmm } from './schedule'
-import { computeTotals, fmt0, fmt1, CRITICAL_WEIGHT_G, MIX_TARGET_ML } from './nutrition'
+import { computeTotals, fmt0, fmt1, CRITICAL_WEIGHT_G, MIX_TARGET_ML, NUTRIVET_DOSES_PER_DAY } from './nutrition'
 
 export function buildReport(day) {
   const t = computeTotals(day)
@@ -9,7 +9,7 @@ export function buildReport(day) {
   const delta = prev ? ((cur - prev) / prev) * 100 : null
   const cnt = (k) => SCHEDULE.filter((s) => s[k] && day.slots[s.id]?.[k]).length
   const tot = (k) => SCHEDULE.filter((s) => s[k]).length
-  const az = day.slots['1300']?.azitro
+  const az = day.slots['1330']?.azitro
 
   const lines = []
   lines.push(`🐱 *Parte Sheldon*`)
@@ -18,7 +18,7 @@ export function buildReport(day) {
   lines.push(`📊 *${fmt0(t.pct)}% del total diario* (${fmt1(t.kcal)} / ${fmt0(t.totalKcalTarget)} kcal)`)
   lines.push(`• Recovery: ${fmt1(t.recoveryKcalConsumed)} kcal — ${fmt0(t.mixMl)}/${MIX_TARGET_ML} ml mezcla`)
   lines.push(`   ↳ ${fmt1(t.recoveryGConsumed)} g Recovery puro + ${fmt1(t.waterConsumed)} ml agua`)
-  lines.push(`• Nutri-Vet: ${t.nutrivetDoses}/2 dosis (${fmt0(t.nutrivetKcal)} kcal)`)
+  lines.push(`• Nutri-Vet: ${t.nutrivetDoses}/${NUTRIVET_DOSES_PER_DAY} dosis (${fmt0(t.nutrivetKcal)} kcal)`)
   lines.push(`• Tomas: ${t.feedsDone}/${t.feedsTotal} · dilución ${day.waterMl} ml agua`)
   lines.push('')
   let w = `⚖️ Peso: *${cur} g*`
@@ -43,7 +43,7 @@ export function buildReport(day) {
       const diff = st.done && (st.ml ?? s.ml) !== s.ml ? ` (pauta ${s.ml})` : ''
       lines.push(`${st.done ? '✅' : '⬜'} ${s.time} ${ml}${diff}${extra.length ? ' · ' + extra.join(', ') : ''}`)
     } else {
-      lines.push(`${st.azitro ? '✅' : '⬜'} ${s.time} Azitromicina 0,1 ml`)
+      lines.push(`${st.azitro ? '✅' : '⬜'} ${s.time} Azitromicina 0,1 ml${s.nutrivet ? ` · Nutri-Vet ${st.nutrivet ? '✓' : '✗'}` : ''}`)
     }
   }
   if (day.notes?.trim()) {

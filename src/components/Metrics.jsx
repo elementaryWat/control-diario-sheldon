@@ -1,5 +1,5 @@
 import { Card, Stepper } from './ui'
-import { fmt1, fmt0, MIX_TARGET_ML, NUTRIVET_KCAL_PER_DOSE } from '../lib/nutrition'
+import { fmt1, fmt0, MIX_TARGET_ML, NUTRIVET_KCAL_PER_DOSE, NUTRIVET_DOSES_PER_DAY } from '../lib/nutrition'
 
 export default function Metrics({ t, day, update }) {
   const pct = Math.min(t.pct, 999)
@@ -17,7 +17,7 @@ export default function Metrics({ t, day, update }) {
           <div className="text-2xl font-bold tabular-nums">
             {fmt1(t.kcal)}<span className="text-base font-semibold text-ios-gray"> / {fmt0(t.totalKcalTarget)} kcal</span>
           </div>
-          <div className="text-[13px] text-ios-gray">{t.feedsDone}/{t.feedsTotal} tomas · {t.nutrivetDoses}/2 Nutri-Vet</div>
+          <div className="text-[13px] text-ios-gray">{t.feedsDone}/{t.feedsTotal} tomas · {t.nutrivetDoses}/{NUTRIVET_DOSES_PER_DAY} Nutri-Vet</div>
         </div>
       </div>
       <div className="mt-3 h-3 w-full rounded-full bg-ios-bg overflow-hidden" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>

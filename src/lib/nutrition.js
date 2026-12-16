@@ -2,7 +2,7 @@ import { SCHEDULE } from './schedule'
 
 export const RECOVERY_KCAL_PER_G = 1.25 // Sieger Vet Care Recovery puro
 export const NUTRIVET_KCAL_PER_DOSE = 7 // 1/4 cdta
-export const NUTRIVET_DOSES_PER_DAY = 2
+export const NUTRIVET_DOSES_PER_DAY = SCHEDULE.filter((s) => s.nutrivet).length // 3: 12:30, 13:30, 00:30
 export const MIX_TARGET_ML = SCHEDULE.reduce((a, s) => a + s.ml, 0) // 92 ml
 export const DEFAULT_WATER_ML = 20
 export const CRITICAL_WEIGHT_G = 380

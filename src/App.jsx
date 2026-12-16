@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDay } from './lib/useDay'
 import { SCHEDULE, clinicalToday, shiftKey, slotDate, countdown, formatKeyLong } from './lib/schedule'
-import { computeTotals } from './lib/nutrition'
+import { computeTotals, NUTRIVET_DOSES_PER_DAY, fmt0 } from './lib/nutrition'
 import { buildReport, copyText } from './lib/report'
 import { Card, SectionTitle } from './components/ui'
 import Metrics from './components/Metrics'
@@ -185,7 +185,7 @@ export default function App() {
             />
           </Card>
           <p className="mt-4 px-1 text-center text-[11px] text-ios-gray">
-            Sieger Recovery 1,25 kcal/g · Nutri-Vet ~7 kcal/dosis · Meta 92 ml mezcla + 2 dosis. El día clínico cambia a las 04:00.
+            Sieger Recovery 1,25 kcal/g · Nutri-Vet ~7 kcal/dosis · Meta 92 ml mezcla + {NUTRIVET_DOSES_PER_DAY} dosis Nutri-Vet ({fmt0(totals?.totalKcalTarget ?? 0)} kcal). El día clínico cambia a las 04:00.
           </p>
         </>
       )}

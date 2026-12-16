@@ -4,7 +4,7 @@ export const SCHEDULE = [
   { id: '1000', time: '10:00', ml: 8 },
   { id: '1130', time: '11:30', ml: 8 },
   { id: '1230', time: '12:30', ml: 6, reduced: true, nutrivet: true },
-  { id: '1300', time: '13:00', ml: 0, azitro: true },
+  { id: '1330', time: '13:30', ml: 0, azitro: true, nutrivet: true },
   { id: '1400', time: '14:00', ml: 8 },
   { id: '1530', time: '15:30', ml: 8 },
   { id: '1630', time: '16:30', ml: 8, colirio: true, nebu: true },

@@ -18,7 +18,7 @@ export function emptySlots() {
 export function newDay(date, prev) {
   let azitroDay = 1
   if (prev) {
-    const prevGiven = !!prev.slots?.['1300']?.azitro
+    const prevGiven = !!(prev.slots?.['1330'] ?? prev.slots?.['1300'])?.azitro
     azitroDay = prev.azitroDay ?? 1
     if (prevGiven) azitroDay = Math.min(azitroDay + 1, prev.azitroTotal ?? AZITRO_TOTAL_DAYS)
   }
@@ -50,7 +50,8 @@ export function normalizeDay(raw, date) {
   const srcSlots = raw.slots || raw.tomas || raw.checks || {}
   out.slots = emptySlots()
   for (const s of SCHEDULE) {
-    const legacy = srcSlots[s.id] ?? srcSlots[s.time] ?? srcSlots[s.time.replace(':', '')]
+    // '1300' = franja vieja de Azitromicina (13:00), migrada a 13:30
+    const legacy = srcSlots[s.id] ?? srcSlots[s.time] ?? srcSlots[s.time.replace(':', '')] ?? (s.id === '1330' ? srcSlots['1300'] : undefined)
     if (legacy == null) continue
     if (typeof legacy === 'boolean') {
       out.slots[s.id].done = legacy
