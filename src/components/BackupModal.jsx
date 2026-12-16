@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { loadAll, saveMany, MODE, getDeviceName, setDeviceName } from '../lib/store'
+import { loadAll, saveMany, MODE_LABEL, getDeviceName, setDeviceName } from '../lib/store'
 import { parseBackup } from '../lib/model'
 
 export default function BackupModal({ onClose, onImported, toast }) {
@@ -73,7 +73,7 @@ export default function BackupModal({ onClose, onImported, toast }) {
         </label>
 
         <p className="mt-4 text-[12px] text-ios-gray">
-          Modo de datos: <b>{MODE === 'supabase' ? 'Supabase (sincronizado en vivo)' : 'localStorage (solo este dispositivo)'}</b>.
+          Modo de datos: <b>{MODE_LABEL}</b>.
           El import acepta backups exportados por esta app, volcados de localStorage ({'{ "clave-AAAA-MM-DD": … }'}) o un día suelto.
         </p>
 

@@ -5,11 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "dev:api": "VITE_DATA_BACKEND=api vite --host",
+    "server": "node server/index.js",
     "build": "vite build",
+    "build:railway": "VITE_DATA_BACKEND=api vite build",
+    "start": "node server/index.js",
     "preview": "vite preview --host"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -18,5 +24,8 @@
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.4"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

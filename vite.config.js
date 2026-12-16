@@ -6,4 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  // `npm run dev:api` + `npm run server`: la API corre en :3000
+  server: { proxy: { '/api': 'http://localhost:3000' } },
 })

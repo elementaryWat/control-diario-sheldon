@@ -6,7 +6,25 @@ const TABLE = 'daily_logs'
 const LS_PREFIX = 'gatito-gris:day:'
 
 export const supabase = URL_ && KEY_ ? createClient(URL_, KEY_, { realtime: { params: { eventsPerSecond: 10 } } }) : null
-export const MODE = supabase ? 'supabase' : 'local'
+// Backend propio (Railway: Node + PostgreSQL). Se activa con VITE_DATA_BACKEND=api (lo hace `npm run build:railway`).
+const API = !supabase && import.meta.env.VITE_DATA_BACKEND === 'api'
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+export const MODE = supabase ? 'supabase' : API ? 'api' : 'local'
+export const MODE_LABEL = {
+  supabase: 'Supabase (sincronizado en vivo)',
+  api: 'Servidor propio + PostgreSQL (Railway, en vivo)',
+  local: 'localStorage (solo este dispositivo)',
+}[MODE]
+
+async function api(path, opts = {}) {
+  const res = await fetch(API_BASE + path, {
+    ...opts,
+    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
 
 export const CLIENT_ID = (() => {
   let id = localStorage.getItem('gatito-gris:client')
@@ -45,6 +63,11 @@ export function lsAll() {
 
 // ---------- API
 export async function loadDay(date) {
+  if (API) {
+    const { payload } = await api(`/api/days/${date}`)
+    if (payload) lsSet(date, payload)
+    return payload
+  }
   if (!supabase) return lsGet(date)
   const { data, error } = await supabase.from(TABLE).select('payload').eq('date', date).maybeSingle()
   if (error) throw error
@@ -54,6 +77,12 @@ export async function loadDay(date) {
 
 /** Último día registrado anterior a `date` (para heredar peso / tratamiento). */
 export async function loadPrevious(date) {
+  if (API) {
+    try {
+      const { payload } = await api(`/api/days/${date}/previous`)
+      if (payload) return payload
+    } catch { /* offline → caché */ }
+  }
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -68,6 +97,10 @@ export async function loadPrevious(date) {
 
 export async function saveDay(date, payload) {
   lsSet(date, payload)
+  if (API) {
+    await api(`/api/days/${date}`, { method: 'PUT', body: { payload, clientId: CLIENT_ID } })
+    return
+  }
   if (!supabase) {
     bc?.postMessage({ date, payload })
     return
@@ -80,6 +113,12 @@ export async function saveDay(date, payload) {
 
 export async function loadAll() {
   const local = lsAll()
+  if (API) {
+    const rows = await api('/api/days')
+    const out = { ...local }
+    for (const r of rows) out[r.date] = r.payload
+    return out
+  }
   if (!supabase) return local
   const { data, error } = await supabase.from(TABLE).select('date,payload').order('date')
   if (error) throw error
@@ -90,6 +129,10 @@ export async function loadAll() {
 
 export async function saveMany(days) {
   for (const [date, payload] of Object.entries(days)) lsSet(date, payload)
+  if (API) {
+    await api('/api/days/bulk', { method: 'POST', body: { days, clientId: CLIENT_ID } })
+    return
+  }
   if (!supabase) return
   const rows = Object.entries(days).map(([date, payload]) => ({
     date, payload, updated_at: new Date().toISOString(), updated_by: CLIENT_ID,
@@ -107,6 +150,42 @@ const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('gatit
  * onStatus('live' | 'connecting' | 'offline' | 'local').
  */
 export function subscribeDay(date, onChange, onStatus) {
+  if (API) {
+    onStatus('connecting')
+    let es = null
+    let closed = false
+    let hadError = false
+    let retry = null
+    const connect = () => {
+      es = new EventSource(`${API_BASE}/api/days/${date}/events`)
+      es.onopen = async () => {
+        onStatus('live')
+        if (hadError) {
+          // reconexión: traer el estado actual por si se perdió algún evento
+          hadError = false
+          try {
+            const { payload } = await api(`/api/days/${date}`)
+            if (payload && !closed) { lsSet(date, payload); onChange(payload) }
+          } catch { /* ignore */ }
+        }
+      }
+      es.onmessage = (e) => {
+        try {
+          const msg = JSON.parse(e.data)
+          if (msg.updated_by === CLIENT_ID || !msg.payload) return
+          lsSet(date, msg.payload)
+          onChange(msg.payload)
+        } catch { /* ignore */ }
+      }
+      es.onerror = () => {
+        hadError = true
+        onStatus('offline')
+        if (es.readyState === EventSource.CLOSED && !closed) retry = setTimeout(connect, 3000)
+      }
+    }
+    connect()
+    return () => { closed = true; clearTimeout(retry); es?.close() }
+  }
   if (!supabase) {
     onStatus('local')
     const h = (e) => e.data?.date === date && onChange(e.data.payload)
